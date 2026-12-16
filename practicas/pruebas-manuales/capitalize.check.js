@@ -1,11 +1,6 @@
+import { strict as assert } from "node:assert";
 import capitalize from "./src/capitalize.js";
 
-if (capitalize("hello") !== "Hello") {
-    throw new Error("¡La función no funciona correctamente!");    
-}
-
-if (capitalize("") !== "") {
-    throw new Error("¡La función no funciona correctamente!");
-}
-
-console.log("¡Todas las pruebas han pasado!");
+assert.equal(capitalize(""), "");
+assert.equal(capitalize("hello"), "Hello");
+assert.equal(capitalize("world"), "World");
